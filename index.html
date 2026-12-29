@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carniceria Santa Cruz | Login</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="login">
+  <div class="page-shell">
+    <section class="login-screen">
+      <div class="login-hero reveal">
+        <div class="login-brand-lockup">
+          <div class="brand-year">
+            <span>Desde</span>
+            <strong>1990</strong>
+          </div>
+          <div class="cleaver-mark" aria-hidden="true"></div>
+          <p class="eyebrow">Carne fresca</p>
+          <h1>Carniceria Santa Cruz</h1>
+          <h2>La tradicion</h2>
+          <p class="hero-copy">Calidad que se siente en cada corte.</p>
+        </div>
+
+        <div class="hero-pills">
+          <span>Caja rapida</span>
+          <span>Stock por corte</span>
+          <span>Cartera visible</span>
+        </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </div>
+
+      <form class="login-card reveal delay-1" id="loginForm">
+        <div class="card-top">
+          <div class="login-card-icon" aria-hidden="true"></div>
+          <h2>Bienvenido</h2>
+          <p>
+            Inicia sesion para administrar ventas, inventario y facturacion.
+          </p>
+        </div>
+
+        <label class="field login-field user-field">
+          <span>Usuario</span>
+          <input id="usernameInput" type="text" placeholder="Operador de caja">
+        </label>
+
+        <label class="field login-field pass-field">
+          <span>Contrasena</span>
+          <input id="passwordInput" type="password" placeholder="Ingresa tu contrasena">
+        </label>
+
+        <p class="login-helper">Usa tu nombre o documento registrado para entrar al sistema.</p>
+
+        <p class="login-error" id="loginError"></p>
+
+        <div class="card-actions">
+          <button class="primary-button" type="submit">Iniciar sesion</button>
+        </div>
+
+        <div class="login-notes">
+          <div class="login-mini-icon" aria-hidden="true"></div>
+          <p>Gracias por elegir calidad,<br><strong>gracias por elegirnos.</strong></p>
+        </div>
+      </form>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

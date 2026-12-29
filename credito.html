@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carniceria Santa Cruz | Credito</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="credito">
+  <div class="page-shell">
+    <section class="app">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Sistema comercial</p>
+          <h2>Santa Cruz</h2>
+        </div>
+
+        <nav class="nav-list">
+          <a class="nav-link" data-page-link="resumen" href="./resumen.html"><span class="nav-mark">RS</span><span>Resumen</span></a>
+          <a class="nav-link" data-page-link="ventas" href="./ventas.html"><span class="nav-mark">VT</span><span>Ventas</span></a>
+          <a class="nav-link" data-page-link="productos" href="./productos.html"><span class="nav-mark">PR</span><span>Productos</span></a>
+          <a class="nav-link" data-page-link="clientes" href="./clientes.html"><span class="nav-mark">CL</span><span>Clientes</span></a>
+          <a class="nav-link" data-page-link="inventario" href="./inventario.html"><span class="nav-mark">IN</span><span>Inventario</span></a>
+          <a class="nav-link" data-page-link="credito" href="./credito.html"><span class="nav-mark">CR</span><span>Credito</span></a>
+          <a class="nav-link" data-page-link="facturas" href="./facturas.html"><span class="nav-mark">FC</span><span>Facturas</span></a>
+          <a class="nav-link" data-page-link="cortes" href="./cortes.html"><span class="nav-mark">CT</span><span>Cortes</span></a>
+          <a class="nav-link" data-page-link="empleados" href="./empleados.html"><span class="nav-mark">EM</span><span>Empleados</span></a>
+        </nav>
+
+        <a class="ghost-button full side-button" href="./index.html">Volver al login</a>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+              <p class="eyebrow">Cartera de clientes</p>
+            <h1 id="currentSection">Credito</h1>
+          </div>
+
+          <div class="header-tools">
+            <div class="header-chip">
+              <span>Fecha</span>
+              <strong id="todayLabel"></strong>
+            </div>
+            <div class="header-chip">
+              <span>Operador</span>
+              <strong id="operatorLabel"></strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="view active">
+          <div class="section-title reveal">
+            <div>
+              <p class="eyebrow">Cartera</p>
+              <h2>Credito de clientes</h2>
+            </div>
+            <span class="badge-soft">Abonos + saldos + bloqueos</span>
+          </div>
+
+          <div class="stats-grid compact reveal delay-1">
+            <article class="stat-card">
+              <span>Clientes con deuda</span>
+              <strong id="creditClientCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Saldo total</span>
+              <strong id="creditTotalDebt">$0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Clientes bloqueados</span>
+              <strong id="creditBlockedCount">0</strong>
+            </article>
+          </div>
+
+          <div class="split-grid stacked-layout reveal delay-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Cartera activa</p>
+                  <h3>Estado de cartera</h3>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Documento</th>
+                      <th>Saldo</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="creditsTable"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Registro de pago</p>
+                  <h3>Operacion rapida</h3>
+                </div>
+              </div>
+
+              <label class="field">
+                <span>Cliente</span>
+                <select id="creditClientSelect"></select>
+              </label>
+
+              <label class="field">
+                <span>Total a abonar</span>
+                <input id="creditPayment" type="number" min="0" step="0.01" placeholder="50.00">
+              </label>
+
+              <div class="button-row">
+                <button class="primary-button" type="button" id="applyCreditButton">Abonar</button>
+                <button class="ghost-button" type="button" id="settleCreditButton">Saldar deuda</button>
+              </div>
+
+              <button class="ghost-button full" type="button" id="blockOverdueButton">Bloquear clientes morosos</button>
+            </article>
+
+            <article class="panel full-span">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Historial</p>
+                  <h3>Abonos por cliente</h3>
+                </div>
+                <span class="badge-soft" id="creditHistoryCount">0 movimientos</span>
+              </div>
+
+              <div class="filters-bar compact-filters">
+                <label class="field short">
+                  <span>Ver abonos</span>
+                  <select id="creditHistoryMode">
+                    <option value="credit">Credito seleccionado</option>
+                    <option value="client">Cliente seleccionado</option>
+                    <option value="all">Todos</option>
+                  </select>
+                </label>
+
+                <label class="field grow">
+                  <span>Buscar</span>
+                  <input id="creditPaymentSearch" type="text" placeholder="Cliente, documento, FAC o credito">
+                </label>
+              </div>
+
+              <div class="table-wrap scroll-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Documento</th>
+                      <th>Factura</th>
+                      <th>Abono</th>
+                    </tr>
+                  </thead>
+                  <tbody id="creditHistoryTable"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

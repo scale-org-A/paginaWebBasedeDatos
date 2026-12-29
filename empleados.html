@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carniceria Santa Cruz | Empleados</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="empleados">
+  <div class="page-shell">
+    <section class="app">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Sistema comercial</p>
+          <h2>Santa Cruz</h2>
+        </div>
+
+        <nav class="nav-list">
+          <a class="nav-link" data-page-link="resumen" href="./resumen.html"><span class="nav-mark">RS</span><span>Resumen</span></a>
+          <a class="nav-link" data-page-link="ventas" href="./ventas.html"><span class="nav-mark">VT</span><span>Ventas</span></a>
+          <a class="nav-link" data-page-link="productos" href="./productos.html"><span class="nav-mark">PR</span><span>Productos</span></a>
+          <a class="nav-link" data-page-link="clientes" href="./clientes.html"><span class="nav-mark">CL</span><span>Clientes</span></a>
+          <a class="nav-link" data-page-link="inventario" href="./inventario.html"><span class="nav-mark">IN</span><span>Inventario</span></a>
+          <a class="nav-link" data-page-link="credito" href="./credito.html"><span class="nav-mark">CR</span><span>Credito</span></a>
+          <a class="nav-link" data-page-link="facturas" href="./facturas.html"><span class="nav-mark">FC</span><span>Facturas</span></a>
+          <a class="nav-link" data-page-link="cortes" href="./cortes.html"><span class="nav-mark">CT</span><span>Cortes</span></a>
+          <a class="nav-link" data-page-link="empleados" href="./empleados.html"><span class="nav-mark">EM</span><span>Empleados</span></a>
+        </nav>
+
+        <a class="ghost-button full side-button" href="./index.html">Volver al login</a>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Administracion interna</p>
+            <h1 id="currentSection">Empleados</h1>
+          </div>
+
+          <div class="header-tools">
+            <div class="header-chip">
+              <span>Fecha</span>
+              <strong id="todayLabel"></strong>
+            </div>
+            <div class="header-chip">
+              <span>Operador</span>
+              <strong id="operatorLabel"></strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="view active">
+          <div class="section-title reveal">
+            <div>
+              <p class="eyebrow">Equipo</p>
+              <h2>Empleados</h2>
+            </div>
+            <span class="badge-soft">Gerente + empleado + estado</span>
+          </div>
+
+          <div class="stats-grid compact reveal delay-1">
+            <article class="stat-card">
+              <span>Total empleados</span>
+              <strong id="employeeCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Activos</span>
+              <strong id="employeeActiveCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Gerentes</span>
+              <strong id="employeeManagerCount">0</strong>
+            </article>
+          </div>
+
+          <div class="split-grid wide reveal delay-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Nuevo acceso</p>
+                  <h3>Crear empleado</h3>
+                </div>
+              </div>
+
+              <form class="form-grid" id="employeeForm">
+                <label class="field">
+                  <span>Nombre</span>
+                  <input id="employeeName" type="text" placeholder="Nombre completo">
+                </label>
+                <label class="field">
+                  <span>Documento</span>
+                  <input id="employeeDocument" type="text" placeholder="1000000000">
+                </label>
+                <label class="field">
+                  <span>Telefono</span>
+                  <input id="employeePhone" type="text" placeholder="3001234567">
+                </label>
+                <label class="field">
+                  <span>Contrasena</span>
+                  <input id="employeePassword" type="password" placeholder="Clave de ingreso">
+                </label>
+                <label class="field">
+                  <span>Salario</span>
+                  <input id="employeeSalary" type="number" min="0" step="0.01" placeholder="1750000">
+                </label>
+                <label class="field">
+                  <span>Cargo</span>
+                  <select id="employeeRole">
+                    <option value="2">Empleado</option>
+                    <option value="1">Gerente</option>
+                  </select>
+                </label>
+                <div class="button-row full-row">
+                  <button class="primary-button" type="submit">Crear empleado</button>
+                  <button class="ghost-button" type="button" id="clearEmployeeFormButton">Limpiar</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Consulta</p>
+                  <h3>Listado de empleados</h3>
+                </div>
+                <label class="filter-inline">
+                  <span>Buscar</span>
+                  <input id="employeeSearch" type="text" placeholder="Nombre o documento">
+                </label>
+              </div>
+
+              <div class="table-wrap fixed-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Empleado</th>
+                      <th>Cargo</th>
+                      <th>Salario</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="employeesTable"></tbody>
+                </table>
+              </div>
+
+              <div class="button-row">
+                <button class="ghost-button" type="button" id="dismissEmployeeButton">Despedir seleccionado</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
